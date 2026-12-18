@@ -17,6 +17,8 @@ structural={'tor.grid','s5b.grid','s8-RF.grid'}|{d+'.mx' for d in 'ABCD'}|{d+'.c
 for ref,source in refs.items():
  if ref.startswith('stop'):
   stop=next(x for x in c['stops'] if x['sourceRef']==ref);assert stop['name']==source['text'];where='progress navigation'
+ elif ref in c.get('removedSourceRefs',[]):
+  assert ref not in actual,(ref,'removed row still rendered');where='removed at user request'
  elif ref in structural:
   assert ref in blocks;where='implemented layout specification: '+blocks[ref]['type']
  else:
@@ -55,6 +57,6 @@ for e in entries:
  for key,label in [('stance','Stance'),('sourceType','Type')]:
   m=re.search(label+r': ([^.]+)\.',note)
   if m:assert e[key]==m[1],(e['row']['ref'],key)
-report={'source_sha256':s['sha256'],'named_references':len(mapping),'mapped_references':len(mapping),'literal_text_exceptions':list(c['sourceTextAmendments']),'layout_specifications':len(structural),'diagrams':len(images),'screens':len(c['screens']),'indicators':len(c['indicators']),'components':sum(len(i['parts']) for i in c['indicators']),'schema_fields':len(c['questions']),'research_entries':len(entries),'supplied_urls':sum(bool(e.get('url')) for e in entries),'unmapped':[],'mapping':mapping}
+report={'source_sha256':s['sha256'],'named_references':len(mapping),'mapped_references':len(mapping),'literal_text_exceptions':list(c['sourceTextAmendments']),'removed_references':c.get('removedSourceRefs',[]),'layout_specifications':len(structural),'diagrams':len(images),'screens':len(c['screens']),'indicators':len(c['indicators']),'components':sum(len(i['parts']) for i in c['indicators']),'schema_fields':len(c['questions']),'research_entries':len(entries),'supplied_urls':sum(bool(e.get('url')) for e in entries),'unmapped':[],'mapping':mapping}
 (R/'source/audit-v20261103.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 print('PASS:',len(mapping),'/',len(refs),'Word references mapped; 2 approved disclosure amendments; 3 exact diagrams; screen/choice order, formatting and deployed payload verified')
