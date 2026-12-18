@@ -77,7 +77,7 @@ Saves retain locks, expected revisions, idempotent request IDs, chunked values a
 
 Agreement uses submitted, included answers only, excludes No view or opinion, requires six people with a view and at least 75% agreement for a proposed shortlist. TWG decisions remain separate. New custodian reports distinguish No from I do not know (possibly held), using the explicit holder answer.
 
-The deadline stays **17 November 2026, 11:59 PM Manila**. The meeting is **23 November 2026**, pilot January–February 2027, final review March 2027. CONSULTATION_OPEN still controls collection globally.
+There is no compiled closing time: on 18 December 2026 the 17 November deadline was removed at the user's request (`closesAt` is dropped in tools/build_content.py). The meeting is **23 November 2026**, pilot January–February 2027, final review March 2027. CONSULTATION_OPEN still controls collection globally.
 
 ## Source files, build and verification
 

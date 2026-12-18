@@ -27,6 +27,8 @@ c['legacyQuestions']=[{k:q[k] for k in ('id','type','options','required') if k i
 c['templateBindings']={ref:row(ref) for ref in rows if ref.startswith(('MX.','CP.','QT.','QSG.','s8g.')) or ref=='T.o'}
 c['ui']={ref:row(ref) for ref in rows if ref.startswith('D-')}
 c.pop('notOursHelp',None)
+# No fixed closing time: CONSULTATION_OPEN alone controls collection.
+c.pop('closesAt',None)
 def opts(prefix):return [row(ref) for ref in rows if re.fullmatch(re.escape(prefix)+r'-c\d+',ref)]
 def question(id,prefix,screen,required=True,**attrs):
  q={'id':id,'ref':prefix+'-label','label':row(prefix+'-label'),'options':opts(prefix),'type':'choice','required':required,'screen':screen,'help':[row(prefix+'-help')] if prefix+'-help' in rows else [],**attrs}
