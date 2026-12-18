@@ -6,6 +6,10 @@
     "aboutmat.9",
     "consent.3"
   ],
+  "removed_references": [
+    "aboutmat.10",
+    "aboutmat.11"
+  ],
   "layout_specifications": 11,
   "diagrams": 3,
   "screens": 50,
@@ -109,13 +113,13 @@
     {
       "ref": "aboutmat.10",
       "kind": "Tile: big number or word",
-      "binding": "$.screens[1].blocks[9].row",
+      "binding": "removed at user request",
       "amended": false
     },
     {
       "ref": "aboutmat.11",
       "kind": "Tile: caption",
-      "binding": "$.screens[1].blocks[10].row",
+      "binding": "removed at user request",
       "amended": false
     },
     {
